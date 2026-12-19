@@ -1,0 +1,163 @@
+=====================================================================
+ PC COMPONENTS — Proyecto académico (HTML, CSS y JavaScript)
+=====================================================================
+
+CÓMO ABRIR
+  1. Abre la carpeta PC_COMPONENTS en Visual Studio Code.
+  2. Abre index.html con Live Server (recomendado) o con doble clic en Chrome.
+     - Con Live Server: carrusel 3D real (WebGL).
+     - Con doble clic: Chrome bloquea las imágenes locales en WebGL y el sitio usa
+       automáticamente un carrusel 3D hecho con CSS. Funciona igual, con otro aspecto.
+
+=====================================================================
+ REGLA GENERAL PARA LAS IMÁGENES
+=====================================================================
+  - Guarda tu imagen con EXACTAMENTE el nombre indicado y en la carpeta indicada.
+  - Formatos aceptados: .jpg  .png  .webp  .jpeg (el sitio prueba los cuatro solo).
+  - Mientras no exista el archivo, se ve un recuadro "Tu imagen aquí" con el nombre
+    del archivo que falta. No tienes que tocar el código.
+  - Si quieres usar OTRO nombre, cambia el src (y el data-base) en las líneas indicadas.
+
+=====================================================================
+ 1) LOGO  ->  img/logo.png  (o img/logo.jpg / logo.webp)
+=====================================================================
+  Es un espacio vacío hasta que guardes tu archivo. Basta con guardar tu logo como
+    img/logo.png     o     img/logo.jpg
+  y aparece solo en todas las páginas (menú, pie de página y Nosotros).
+
+  Si quisieras cambiar el nombre, el <img src="img/logo.jpg" ... data-base="logo"> está en:
+    index.html       línea 34 (menú)  · línea 210 (pie de página)
+    nosotros.html    línea 34 (menú)  · línea 98 (sección logo grande) · línea 113 (pie)
+    productos.html   línea 34 (menú)  · línea 85  (pie)
+    servicios.html   línea 34 (menú)  · línea 117 (pie)
+    promociones.html línea 34 (menú)  · línea 128 (pie)
+    contacto.html    línea 34 (menú)  · línea 115 (pie)
+  Tamaño de los espacios (ancho x alto): menú 200x54 · pie 200x60 · Nosotros 320x120
+  (se cambia en css/styles.css: .logo-nav, .logo-foot, .logo-big, al final del archivo).
+
+=====================================================================
+ 2) TU FOTO  ->  img/estudiante.jpg
+=====================================================================
+    index.html       línea 75  <img src="img/estudiante.jpg" ...>   (portada)
+    nosotros.html    línea 65  <img src="img/estudiante.jpg" ...>   (página Nosotros)
+  Tu nombre y cargo (texto "Tu nombre aquí"):
+    index.html       línea 78
+    nosotros.html    línea 68
+  Mejor una foto vertical (proporción 4:5), por ejemplo 800x1000 px.
+
+=====================================================================
+ 3) CARRUSEL 3D (aparece después de la portada)  ->  img/carrusel/
+=====================================================================
+    index.html  líneas 93 a 100:
+      línea 93   <img src="img/carrusel/slide-1.jpg">
+      línea 94   <img src="img/carrusel/slide-2.jpg">
+      línea 95   <img src="img/carrusel/slide-3.jpg">
+      línea 96   <img src="img/carrusel/slide-4.jpg">
+      línea 97   <img src="img/carrusel/slide-5.jpg">
+      línea 98   <img src="img/carrusel/slide-6.jpg">
+      línea 99   <img src="img/carrusel/slide-7.jpg">
+      línea 100  <img src="img/carrusel/slide-8.jpg">
+    - Reemplaza esos archivos (mismo nombre) o cambia el src de cada línea.
+    - Para tener más o menos imágenes, agrega o borra líneas <img> dentro de
+      <div class="cyl-images"> (mínimo 2, ideal de 6 a 12).
+    - Aquí el nombre sí debe llevar la extensión real (.jpg, .png...) porque
+      estas líneas no usan la búsqueda automática. Imágenes cuadradas (~1024x1024).
+    - Textos que salen al hacer scroll: index.html líneas 104 a 107 (clase "cyl-text").
+
+=====================================================================
+ 4) IMAGEN DE "NOSOTROS" EN EL INICIO  ->  img/nosotros.jpg
+=====================================================================
+    index.html       línea 136  <img src="img/nosotros.jpg" ... data-base="nosotros">
+
+=====================================================================
+ 5) IMAGEN DE SERVICIOS (taller)  ->  img/servicios/servicios.jpg
+=====================================================================
+    servicios.html   línea 101  <img src="img/servicios/servicios.jpg" ... data-base="servicios/servicios">
+
+=====================================================================
+ 5b) IMÁGENES DE CADA SERVICIO (reemplazan a los íconos)  ->  img/servicios/
+=====================================================================
+  Cada tarjeta de servicio tiene un cuadro de imagen de 72x72 px arriba del título.
+  Guarda la imagen con el nombre indicado (acepta .jpg .png .webp .jpeg):
+    servicios.html   línea 66  <img src="img/servicios/asesoria-compatibilidad.jpg">
+    servicios.html   línea 77  <img src="img/servicios/instalacion-procesador.jpg">
+    servicios.html   línea 88  <img src="img/servicios/instalacion-ram.jpg">
+    servicios.html   línea 99  <img src="img/servicios/instalacion-fuente.jpg">
+    servicios.html   línea 110  <img src="img/servicios/actualizacion-componentes.jpg">
+  Para hacer el cuadro más grande o más chico: css/styles.css, regla ".service-img" (width / height).
+
+=====================================================================
+ 6) FOTOS DE PRODUCTOS  ->  img/productos/
+=====================================================================
+  Se definen en js/script.js, lista "products", propiedad  image:
+    línea 11   image: "productos/ryzen-5-5600"      -> img/productos/ryzen-5-5600.jpg
+    línea 12   image: "productos/core-i5-12400f"    -> img/productos/core-i5-12400f.jpg
+    línea 13   image: "productos/mainboard-b550m"   -> img/productos/mainboard-b550m.jpg
+    línea 14   image: "productos/mainboard-b760"    -> img/productos/mainboard-b760.jpg
+    línea 15   image: "productos/fuente-650w"       -> img/productos/fuente-650w.jpg
+    línea 16   image: "productos/fuente-750w"       -> img/productos/fuente-750w.jpg
+    línea 17   image: "productos/ram-16gb-ddr4"     -> img/productos/ram-16gb-ddr4.jpg
+    línea 18   image: "productos/ram-32gb-ddr4"     -> img/productos/ram-32gb-ddr4.jpg
+    línea 19   image: "productos/ram-16gb-ddr5"     -> img/productos/ram-16gb-ddr5.jpg
+    línea 20   image: "productos/ram-32gb-ddr5"     -> img/productos/ram-32gb-ddr5.jpg
+  Las mismas imágenes se usan en la página Productos y en "Componentes destacados"
+  del inicio (no hay que cambiar nada en los HTML de productos).
+  Para otro producto o nombre de archivo, edita image: en esa línea
+  (sin la extensión y sin "img/"). Proporción recomendada: 4:3 (ej. 800x600).
+
+=====================================================================
+ RESUMEN RÁPIDO DE ARCHIVOS
+=====================================================================
+  img/logo.png (o .jpg) ............ logo
+  img/estudiante.jpg ............... tu foto (portada y Nosotros)
+  img/carrusel/slide-1..8.jpg ...... carrusel 3D
+  img/nosotros.jpg ................. imagen de Nosotros en el inicio
+  img/servicios/servicios.jpg ...... imagen de Servicios (tarjeta 'Nuestro taller')
+  img/servicios/<nombre>.jpg ....... imagen de cada uno de los 5 servicios
+  img/productos/<nombre>.jpg ....... fotos de los 10 productos
+
+=====================================================================
+ OTROS DATOS
+=====================================================================
+  - Colores y estilo: css/styles.css (variables de :root: --red, --red2, --bg).
+  - Los números de línea de arriba corresponden a los archivos tal como se entregan;
+    si agregas o borras líneas antes, se corren (busca el texto con Ctrl+F).
+  - Carrusel adaptado del demo "Cinematic 3D Scroll Experiences with GSAP" de Codrops
+    (licencia MIT): https://github.com/JosephASG/codrops-cinematic-scroll-animations
+    Usa GSAP y OGL, ya incluidos en js/carousel.bundle.js (no necesitas internet).
+    Código legible en js/src/carousel.src.js.
+  - Precios y especificaciones son referenciales.
+  - El formulario de contacto valida y muestra confirmación, pero NO envía correos.
+
+TECNOLOGÍAS: HTML5, CSS3, JavaScript (+ GSAP y OGL en el carrusel).
+
+=====================================================================
+ BOTONES CON SHADER
+=====================================================================
+  - Todos los botones (.btn y los filtros de Productos) usan el shader "Mesh Gradient" de
+    Paper Shaders (carpeta shaders-main), con los colores originales rojo y naranja.
+  - En reposo se ven como imagen del shader; al pasar el mouse (o tocar / enfocar) el shader se anima.
+  - Archivos: js/button-shaders.bundle.js (el que carga el HTML), js/src/button-shaders.src.js
+    (código legible; los colores están en la lista COLORS) y css/styles.css (final del archivo).
+  - Cada página carga el script con:  <script src="js/button-shaders.bundle.js"></script>
+  - Si el navegador no soporta WebGL2, los botones quedan con su degradado rojo/naranja normal.
+  - Licencia de Paper Shaders (Apache-2.0): carpeta licenses/.
+
+=====================================================================
+ ANIMACIONES Y TRANSICIONES (css/motion.css + js/motion.js)
+=====================================================================
+  No cambian el diseño: solo agregan movimiento. Basado en las técnicas de la guía MotionSites
+  (entrada escalonada, revelado por franjas, títulos por líneas/letras, marquesina ligada al scroll).
+  - Transición entre páginas: cortinas rojas/negras que salen y entran al navegar por el menú o los botones.
+  - Entrada de cada página: menú, título (por líneas o letra por letra), textos, botones y contadores.
+  - Foto del autor y fotos grandes: aparecen por franjas horizontales; la foto se inclina suave con el mouse.
+  - Scroll: revelado escalonado de tarjetas, títulos palabra por palabra, parallax, marquesina de marcas
+    que acelera con el scroll y scroll suave con la rueda del mouse.
+  - Productos: al cambiar el filtro, las tarjetas salen y entran con animación.
+  - Detalles: brillo en tarjetas que sigue al cursor, botones grandes magnéticos, menú móvil animado,
+    barra de menú que se compacta al bajar, zoom suave en imágenes.
+  - Seguridad: si el JavaScript falla, todo queda visible. Con "reducir movimiento" activado en el sistema,
+    todo aparece directamente, sin animaciones ni scroll suave.
+  - Para quitar TODAS las animaciones: borra en cada HTML la línea <link ... motion.css> y <script ... motion.js>.
+  - Para ajustar velocidades/curvas: variables --expo / --quint al inicio de motion.css y los tiempos
+    de cada bloque en ese mismo archivo (están comentados por secciones).

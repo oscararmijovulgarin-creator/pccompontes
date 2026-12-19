@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    /* Animaciones: clases de estado (si algo falla, todo queda visible a los 2.8 s) */
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.add("js");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) c.add("rm");
+      try { if (sessionStorage.getItem("pc_pt")) { c.add("pt-cover"); sessionStorage.removeItem("pc_pt"); } } catch (e) {}
+      setTimeout(function () { c.add("go"); c.remove("pt-cover"); }, 2800);
+    })(document);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paquetes y promociones de PC COMPONENTS.">
+  <meta name="theme-color" content="#09090b">
+  <title>Promociones | PC COMPONENTS</title>
+    <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script>
+    /* Prueba varias extensiones de imagen; si ninguna existe, muestra el recuadro "Tu imagen aquí" */
+    var IMG_EXTS = ["jpg", "png", "webp", "jpeg"];
+    function imgFallback(img) {
+      var next = (parseInt(img.dataset.i || "0", 10) || 0) + 1;
+      if (next < IMG_EXTS.length) { img.dataset.i = next; img.src = "img/" + img.dataset.base + "." + IMG_EXTS[next]; }
+      else { img.parentNode.classList.add("missing"); }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- cortinas de la transición entre páginas -->
+  <div class="pt" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container">
+      <span><b>●</b> Asesoría técnica · Componentes para tu computadora</span>
+      <span>Precios referenciales · Guayaquil, Ecuador</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navinner">
+      <!-- LOGO: guarda tu logo como img/logo.png o img/logo.jpg (también acepta .webp) -->
+      <a class="brand" href="index.html">
+        <div class="ph logo-box logo-nav">
+          <img src="img/logo.jpg" alt="PC COMPONENTS" data-base="logo" data-i="0" onerror="imgFallback(this)">
+          <div class="ph-msg"><b>Tu logo aquí</b><code>img/logo.jpg o .png</code></div>
+        </div>
+      </a>
+      <button class="menu-btn" aria-label="Abrir menú">☰ Menú</button>
+      <nav class="navlinks">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a class="active" href="promociones.html">Promociones</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="slashes"><i></i><i></i><i></i><i></i></div>
+      <div class="container">
+        <div class="eyebrow">Ahorra y mejora tu equipo</div>
+        <h1 class="page-title">Promociones y paquetes</h1>
+        <p>Paquetes demostrativos para diferentes necesidades. Los precios son referenciales.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <article class="card reveal">
+            <div class="card-body">
+              <span class="tag">Básico</span>
+              <h2>PC Esencial</h2>
+              <p class="muted">Para tareas, navegación y uso cotidiano.</p>
+              <ul class="list">
+                <li>Asesoría básica de compatibilidad</li>
+                <li>Instalación de memoria RAM</li>
+                <li>Revisión general de componentes</li>
+              </ul>
+              <div class="price">$25.00</div>
+              <a class="btn small" href="contacto.html">Consultar paquete</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-body">
+              <span class="tag">Más solicitado</span>
+              <h2>PC Profesional</h2>
+              <p class="muted">Para estudio, trabajo y multitarea.</p>
+              <ul class="list">
+                <li>Asesoría de compatibilidad</li>
+                <li>Instalación de procesador o RAM</li>
+                <li>Revisión de fuente de poder</li>
+              </ul>
+              <div class="price">$40.00</div>
+              <a class="btn small" href="contacto.html">Consultar paquete</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-body">
+              <span class="tag">Completo</span>
+              <h2>PC Empresarial</h2>
+              <p class="muted">Para equipos que necesitan revisión y actualización.</p>
+              <ul class="list">
+                <li>Evaluación de componentes</li>
+                <li>Instalación de componentes</li>
+                <li>Recomendación de actualización</li>
+              </ul>
+              <div class="price">$65.00</div>
+              <a class="btn small" href="contacto.html">Consultar paquete</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container reveal">
+        <div class="promo-band">
+          <div>
+            <span class="badge">10% de descuento</span>
+            <h3>Promoción de lanzamiento</h3>
+            <p class="muted" style="margin:0">En el servicio de asesoría de compatibilidad. Promoción demostrativa válida para el proyecto académico.</p>
+          </div>
+          <a class="btn" href="contacto.html">Aprovechar promoción</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><div class="ph logo-box logo-foot">
+          <img src="img/logo.jpg" alt="PC COMPONENTS" data-base="logo" data-i="0" onerror="imgFallback(this)">
+          <div class="ph-msg"><b>Tu logo aquí</b><code>img/logo.jpg o .png</code></div>
+        </div></a>
+          <p style="margin-top:14px;max-width:360px">La potencia que tu PC necesita. Componentes confiables y asesoría para armar o actualizar tu computadora.</p>
+        </div>
+        <div>
+          <h3>Explora</h3>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="productos.html">Productos</a>
+          <a href="servicios.html">Servicios técnicos</a>
+          <a href="promociones.html">Promociones</a>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <a href="contacto.html">Solicitar cotización</a>
+          <p>Guayaquil, Ecuador</p>
+          <p>Atención: Lun–Sáb</p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 PC COMPONENTS · Proyecto académico de programación web. Precios referenciales.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/button-shaders.bundle.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
